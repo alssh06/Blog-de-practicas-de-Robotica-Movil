@@ -7,3 +7,5 @@
 ## Practica 3: Navegación local esquivando obstáculos con algoritmo VFF 
 
 ## Practica 4: Navegación global con algoritmo GPP, plan como recurso
+
+## P5: Robot que se construye un mapa en un almacen industrial
