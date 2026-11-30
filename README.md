@@ -8,4 +8,4 @@
 
 ## Practica 4: Navegación global con algoritmo GPP, plan como recurso
 
-## P5: Robot que se construye un mapa en un almacen industrial
+## Practica 5: Robot que se construye un mapa en un almacen industrial
