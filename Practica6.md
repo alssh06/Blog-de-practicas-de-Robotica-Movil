@@ -46,18 +46,18 @@ Se usa el movimiento incremental de la odometría (`HAL.getOdom()`), descompuest
 
 Para cada partícula se calcula el **láser teórico**: lo que mediría un láser desde esa posición y orientación sobre el mapa (trazado de rayos). Se compara con el láser real usando 30 de los 180 rayos:
 
-- **Acierto:** gaussiana (σ = 0,20 m) sobre la diferencia entre distancia medida y esperada.
+- **Acierto:** gaussiana sobre la diferencia entre distancia medida y esperada.
 - **Ruido:** una componente uniforme, para tolerar muebles, objetos que no están en el mapa y medidas erróneas.
 - Los rayos se combinan con logaritmos para evitar desbordamientos, y con un factor de atemperado (`LIKELIHOOD_TEMPER`) porque los rayos vecinos no son realmente independientes.
 - Las partículas en celdas ocupadas o fuera del mapa reciben peso cero.
 
 ### 5º. Algoritmo de la ruleta y remuestreo
 
-La nueva población se genera **muestreando con reemplazo** según los pesos. Se construye la suma acumulada de pesos y para cada muestra se lanza un número aleatorio que se busca en ella (`searchsorted`). Las partículas más probables se copian varias veces y las improbables desaparecen. Después se añade un **ruido térmico** pequeño (2 cm y 0,02 rad) para no perder diversidad.
+La nueva población se genera **muestreando con reemplazo** según los pesos. Se construye la suma acumulada de pesos y para cada muestra se lanza un número aleatorio que se busca en ella (`searchsorted`). Las partículas más probables se copian varias veces y las improbables desaparecen. Después se añade un **ruido térmico** pequeño para no perder diversidad.
 
 ### 6º. Número de partículas adaptativo (KLD-sampling)
 
-Mientras se remuestrea se cuentan las celdas del espacio de estados (0,5 m × 0,5 m × 15°) que ocupan las partículas. A más celdas ocupadas, más partículas hacen falta (cota de Fox, con ε = 0,05).
+Mientras se remuestrea se cuentan las celdas del espacio de estados que ocupan las partículas. A más celdas ocupadas, más partículas hacen falta.
 
 ### 7º. Degeneración y recuperación
 
@@ -93,14 +93,10 @@ Para localizarse el robot necesita moverse y ver zonas distintas, así que lleva
 
 - **Los rayos del láser se tomaban como independientes**, lo que concentraba demasiado los pesos. Se añadió el factor de atemperado.
 
-- **El robot daba vueltas en espiral** y no exploraba bien. Se sustituyó el giro con ruido aleatorio por avance recto y giros parado.
-
-- **Simulación lenta.** Con el RTF bajo, la detección de atascos basada en tiempo daba falsos positivos. Ahora se basa en la distancia recorrida según la odometría.
-
 ## Vídeo del funcionamiento
 
-Video de Youtube: 
+Video de Youtube: https://youtu.be/v5AI5reUQjU
 
 ## Conclusiones
 
-El robot se localiza sin conocer su posición inicial: la nube de partículas se agrupa en torno al robot real (rojo) y el número de partículas baja al estar localizado y sube al perderse. La estimación (azul) se entrega y se dibuja en cada iteración. Para evaluarlo se puede poner `SHOW_ERROR = True`, que muestra el error respecto a la pose real.
+Como podemos ver en el video el robot se localiza sin conocer su posición inicial: la nube de partículas se agrupa en torno al robot real (rojo) y el número de partículas baja al estar localizado y sube al perderse. La estimación (azul) se entrega y se dibuja en cada iteración. Para evaluarlo se puede poner `SHOW_ERROR = True`, que muestra el error respecto a la pose real.
