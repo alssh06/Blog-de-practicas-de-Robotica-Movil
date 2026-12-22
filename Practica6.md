@@ -87,8 +87,6 @@ Para localizarse el robot necesita moverse y ver zonas distintas, así que lleva
 
 ## Problemas que tuvimos
 
-- **Las partículas no se veían o caían en las paredes.** `WebGUI.poseToMap` devuelve `(fila, columna)` y no `(x, y)`, así que el filtro comparaba el láser con un mapa traspuesto. Se arregló intercambiando los ejes. Además, los pesos (≈ 1/N) hacían las partículas casi transparentes, así que se dibujan con peso 1.
-
 - **La estimación no coincidía con el robot.** Se promediaban todas las partículas, mezclando hipótesis distintas. Ahora se promedia solo el grupo dominante. También se actualizaba y remuestreaba con el robot quieto, lo que colapsaba la población en una posición equivocada. Ahora solo se actualiza tras moverse.
 
 - **Los rayos del láser se tomaban como independientes**, lo que concentraba demasiado los pesos. Se añadió el factor de atemperado.
