@@ -101,11 +101,11 @@ La pose se obtiene de `HAL.getOdom()`. En el código se puede cambiar de fuente 
 
 ## Problemas encontrados
 
-A lo largo de la práctica nos encontramos con problemas como:
+A lo largo de la práctica se encontraron problemas como:
 
 - **El dibujado del mapa**, que al principio salía solo en blanco y sin las posiciones correctas. Se arregló al usar `WebGUI.poseToMap` para pasar de metros a píxeles, en lugar de una escala propia con el robot en el centro del mapa, y al corregir la orientación del láser: el `minAngle` que da el HAL no es el real, así que hubo que aplicar un desfase de −π/2 para que el rayo 0 apunte al frente. Además, las paredes se dibujan en bloques de 3×3 píxeles para que se vean en la GUI, y los rayos que llegan al radio máximo se tratan como espacio libre sin pared en el borde.
 
-- **El movimiento del robot con el seguimiento de zonas grises**, que no se movía de buena forma: giraba mientras avanzaba, chocaba, se pegaba a las paredes, no entraba por huecos por los que sí cabía y se quedaba atascado repitiendo el mismo objetivo. Se arregló en varios pasos. Primero, el robot gira parado y avanza casi recto, y no se actualiza el mapa mientras gira, porque al girar la pose y el láser no están sincronizados y el mapa salía con rayas negras. Segundo, la planificación pasó de un margen duro grande a un margen duro pequeño más una penalización suave cerca de las paredes (Dijkstra con coste), lo que permite pasar por huecos estrechos prefiriendo ir por el centro. Tercero, se añadió una lista negra de objetivos imposibles, una recuperación que retrocede y gira cuando se atasca o choca, y la detección de obstáculos pegados por debajo del rango mínimo del láser, que antes se tomaban como espacio libre.
+- **El movimiento del robot con el seguimiento de zonas grises**, que no se movía de bien: giraba mientras avanzaba, chocaba, se pegaba a las paredes, no entraba por huecos por los que sí cabía y se quedaba atascado repitiendo el mismo objetivo. Se arregló en varios pasos. Primero, el robot gira parado y avanza casi recto, y no se actualiza el mapa mientras gira, porque al girar la pose y el láser no están sincronizados y el mapa salía con rayas negras. Segundo, la planificación pasó de un margen duro grande a un margen duro pequeño más una penalización suave cerca de las paredes (Dijkstra con coste), lo que permite pasar por huecos estrechos prefiriendo ir por el centro. Tercero, se añadió una lista negra de objetivos imposibles, una recuperación que retrocede y gira cuando se atasca o choca, y la detección de obstáculos pegados por debajo del rango mínimo del láser, que antes se tomaban como espacio libre.
 
 
 ## Vídeo del funcionamiento
