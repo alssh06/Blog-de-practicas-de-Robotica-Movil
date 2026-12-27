@@ -99,7 +99,7 @@ El robot se queda quieto al terminar el mapa
 
 La pose se obtiene de `HAL.getOdom()`. En el código se puede cambiar de fuente de localización, lo que permite repetir la construcción del mapa con odometrías más ruidosas.
 
-## Problemas que tuvimos
+## Problemas encontrados
 
 A lo largo de la práctica nos encontramos con problemas como:
 
